@@ -1,0 +1,1 @@
+module.exports = [1,["13CaMY0idEQarxl0smpUVJ"],["_textureSetter"],["cc.SpriteFrame"],0,[{"name":"border","rect":[0,0,677,190],"offset":[0,0],"originalSize":[677,190],"capInsets":[4,4,4,4]}],[0],0,[0],[0],[0]];

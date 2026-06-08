@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+  <title>bottle_filled_wsub preview</title>
+  <style>
+    html, body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+      background: #111;
+    }
+
+    #GameCanvas {
+      display: block;
+      width: 100vw;
+      height: 100vh;
+      background: #111;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="GameCanvas"></canvas>
+  <script>
+    window.GameGlobal = window;
+    window.canvas = document.getElementById('GameCanvas');
+    window.sharedCanvas = window.canvas;
+
+    const messageHandlers = [];
+    const touchHandlers = {
+      onTouchStart: [],
+      onTouchMove: [],
+      onTouchEnd: [],
+      onTouchCancel: [],
+    };
+
+    function dispatchTouch(type, event) {
+      const list = touchHandlers[type];
+      if (!list) return;
+      const touches = Array.from(event.changedTouches || []).map((touch) => ({
+        identifier: touch.identifier,
+        x: touch.clientX,
+        y: touch.clientY,
+        clientX: touch.clientX,
+        clientY: touch.clientY,
+      }));
+      list.forEach((handler) => handler({ changedTouches: touches, touches }));
+    }
+
+    window.wx = {
+      env: { USER_DATA_PATH: '/' },
+      getOpenDataContext: undefined,
+      getSharedCanvas: () => window.sharedCanvas,
+      getSystemInfoSync: () => ({
+        brand: 'browser',
+        model: 'browser',
+        platform: 'devtools',
+        system: 'Browser',
+        version: 'browser',
+        language: navigator.language || 'zh-CN',
+        pixelRatio: window.devicePixelRatio || 1,
+        screenWidth: window.innerWidth,
+        screenHeight: window.innerHeight,
+        windowWidth: window.innerWidth,
+        windowHeight: window.innerHeight,
+        safeArea: {
+          top: 0,
+          left: 0,
+          right: window.innerWidth,
+          bottom: window.innerHeight,
+          width: window.innerWidth,
+          height: window.innerHeight,
+        },
+      }),
+      onMessage: (handler) => messageHandlers.push(handler),
+      postMessage: () => {},
+      onTouchStart: (handler) => touchHandlers.onTouchStart.push(handler),
+      onTouchMove: (handler) => touchHandlers.onTouchMove.push(handler),
+      onTouchEnd: (handler) => touchHandlers.onTouchEnd.push(handler),
+      onTouchCancel: (handler) => touchHandlers.onTouchCancel.push(handler),
+      onShow: () => {},
+      onHide: () => {},
+      onError: () => {},
+      offError: () => {},
+      createImage: () => new Image(),
+      createInnerAudioContext: () => new Audio(),
+      loadFont: () => 'Arial',
+      setPreferredFramesPerSecond: () => {},
+    };
+
+    window.canvas.addEventListener('touchstart', (event) => dispatchTouch('onTouchStart', event));
+    window.canvas.addEventListener('touchmove', (event) => dispatchTouch('onTouchMove', event));
+    window.canvas.addEventListener('touchend', (event) => dispatchTouch('onTouchEnd', event));
+    window.canvas.addEventListener('touchcancel', (event) => dispatchTouch('onTouchCancel', event));
+  </script>
+  <script src="adapter-min.js"></script>
+  <script>
+    window.__globalAdapter.init();
+  </script>
+  <script src="cocos/cocos2d-js-min.js"></script>
+  <script>
+    window.__globalAdapter.adaptEngine();
+  </script>
+  <script src="ccRequire.js"></script>
+  <script src="src/settings.js"></script>
+  <script src="main.js"></script>
+  <script>
+    cc.view._maxPixelRatio = 4;
+    cc.macro.CLEANUP_IMAGE_CACHE = true;
+    window.boot();
+    requestAnimationFrame(() => {
+      messageHandlers.forEach((handler) => handler({ fromEngine: true, event: 'boot' }));
+    });
+  </script>
+</body>
+</html>
