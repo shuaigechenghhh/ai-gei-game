@@ -15,7 +15,6 @@ export default class MenuLayer extends HeaderLayer {
 
     btnStart: cc.Node = null
     btnSetting: cc.Node = null
-    btnGames: cc.Node = null
     btnDaily: cc.Node = null
     btnRank: cc.Node = null
     logo: cc.Node = null
@@ -24,12 +23,10 @@ export default class MenuLayer extends HeaderLayer {
         super.onLoad()
         this.btnStart = cc.find('center/btn_start', this.node)
         this.btnSetting = cc.find('center/btn_setting', this.node)
-        this.btnGames = cc.find('left/btn_games', this.node)
         this.btnDaily = cc.find('right/btn_daily', this.node)
         this.btnRank = cc.find('right/btn_rank', this.node)
         this.btnStart.on('click', this.onStartClick, this)
         this.btnSetting.on('click', this.onSettingClick, this)
-        this.btnGames.on('click', this.onGamesClick, this)
         this.btnDaily.on('click', this.onDailyClick, this)
         this.btnRank.on('click', this.onRankClick, this)
         this.logo = cc.find('logo', this.node)
@@ -39,7 +36,6 @@ export default class MenuLayer extends HeaderLayer {
     onDestroy() {
         this.btnStart.off('click', this.onStartClick, this)
         this.btnSetting.off('click', this.onSettingClick, this)
-        this.btnGames.off('click', this.onGamesClick, this)
         this.btnRank.off('click', this.onRankClick, this)
         this.btnDaily.off('click', this.onDailyClick, this)
     }
@@ -69,12 +65,6 @@ export default class MenuLayer extends HeaderLayer {
         AudioManager.instance.playSound(ENUM_AUDIO_CLIP.CLICK)
         StaticInstance.uiManager.toggle(ENUM_UI_TYPE.MENU, false)
         StaticInstance.uiManager.toggle(ENUM_UI_TYPE.SETTING)
-    }
-
-    onGamesClick() {
-        AudioManager.instance.playSound(ENUM_AUDIO_CLIP.CLICK)
-        StaticInstance.uiManager.toggle(ENUM_UI_TYPE.MENU, false)
-        StaticInstance.uiManager.toggle(ENUM_UI_TYPE.MORE)
     }
 
     onRankClick() {

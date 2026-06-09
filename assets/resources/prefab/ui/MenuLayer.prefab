@@ -3474,12 +3474,8 @@
     "_parent": {
       "__id__": 1
     },
-    "_children": [
-      {
-        "__id__": 93
-      }
-    ],
-    "_active": true,
+    "_children": [],
+    "_active": false,
     "_components": [
       {
         "__id__": 97
